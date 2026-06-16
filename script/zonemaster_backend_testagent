@@ -174,7 +174,8 @@ sub preflight_checks {
     );
 
     # Connect to the database
-    $initial_config->new_DB();
+    my $db = $initial_config->new_DB();
+    $db->assert_compatible_schema();
     $log->debug( "Completed pre-flight check" );
 
     return $initial_config;
