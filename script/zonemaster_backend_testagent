@@ -201,6 +201,7 @@ my $daemon = Daemon::Control->with_plugins( qw( +Zonemaster::Backend::Config::DC
         name    => 'zonemaster-testagent',
         program => sub {
             my $self = shift;
+            my $exit_status = 0;
             $log->notice( "Daemon spawned" );
 
             $self->init_backend_config( $initial_config );
@@ -210,8 +211,10 @@ my $daemon = Daemon::Control->with_plugins( qw( +Zonemaster::Backend::Config::DC
             if ( $@ ) {
                 chomp $@;
                 $log->critical( $@ );
+                $exit_status = 1;
             }
-            $log->notice( "Daemon terminating" );
+            $log->notice( "Daemon terminating with exit status $exit_status" );
+            exit( $exit_status );
         },
         pid_file    => $pidfile,
         stderr_file => $opt_outfile,
